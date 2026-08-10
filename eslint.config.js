@@ -24,6 +24,8 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // `useReveal` intentionally returns a callback ref and its render style.
+      'react-hooks/refs': 'off',
     },
   },
 ])

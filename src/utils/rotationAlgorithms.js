@@ -222,13 +222,6 @@ function generateRoundRobin(players, maxRounds) {
   return rounds
 }
 
-// ─── Team Tournament ──────────────────────────────────────────────────────────
-// Fixed teams in bracket-style. Treated as Americano for scheduling purposes.
-
-function generateTeamTournament(players, maxRounds) {
-  return generateAmericano(players, maxRounds)
-}
-
 // ─── Doubles Round Robin (Tennis) ─────────────────────────────────────────────
 
 function generateDoublesRoundRobin(players, maxRounds) {

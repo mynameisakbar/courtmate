@@ -14,17 +14,17 @@ const FORMAT_LABELS = {
 // ─── Story canvas — 360×640, captured at scale 3 → 1080×1920 ──────────────────
 // Uses only inline styles with literal values; html2canvas can't resolve CSS vars.
 
-function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, totalRounds, completedRounds }) {
+function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, completedRounds }) {
   return (
     <div
       ref={canvasRef}
       style={{
         width: 360,
         height: 640,
-        background: bgPhoto ? `url(${bgPhoto}) center/cover no-repeat` : '#2C4A35',
+        background: bgPhoto ? `url(${bgPhoto}) center/cover no-repeat` : '#01472e',
         position: 'relative',
         overflow: 'hidden',
-        fontFamily: '"DM Sans", system-ui, sans-serif',
+        fontFamily: 'system-ui, sans-serif',
         flexShrink: 0,
       }}
     >
@@ -35,7 +35,18 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(to top, rgba(26,26,24,0.94) 0%, rgba(26,26,24,0.65) 55%, rgba(26,26,24,0.4) 100%)',
+              'linear-gradient(to top, rgba(1,71,46,0.96) 0%, rgba(1,71,46,0.72) 55%, rgba(1,71,46,0.45) 100%)',
+          }}
+        />
+      )}
+
+      {/* Subtle texture overlay for visual depth */}
+      {!bgPhoto && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse at 80% 20%, rgba(204,213,174,0.08) 0%, transparent 60%)',
           }}
         />
       )}
@@ -63,12 +74,12 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
           <div>
             <p
               style={{
-                fontFamily: '"DM Sans", system-ui, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: 8,
-                fontWeight: 500,
-                letterSpacing: '0.22em',
+                fontWeight: 700,
+                letterSpacing: '0.28em',
                 textTransform: 'uppercase',
-                color: 'rgba(245,240,232,0.45)',
+                color: 'rgba(204,213,174,0.5)',
                 margin: '0 0 6px',
               }}
             >
@@ -76,12 +87,14 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
             </p>
             <p
               style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
-                fontSize: 26,
+                fontFamily: 'system-ui, sans-serif',
+                fontSize: 28,
                 fontWeight: 700,
-                color: '#F5F0E8',
+                color: '#ccd5ae',
                 margin: 0,
-                lineHeight: 1.05,
+                lineHeight: 0.9,
+                letterSpacing: '-0.03em',
+                textTransform: 'uppercase',
               }}
             >
               Final<br />Standings
@@ -90,12 +103,12 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
           <div style={{ textAlign: 'right', paddingTop: 2 }}>
             <p
               style={{
-                fontFamily: '"DM Sans", system-ui, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: 8,
-                fontWeight: 600,
-                letterSpacing: '0.15em',
+                fontWeight: 700,
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: 'rgba(245,240,232,0.5)',
+                color: 'rgba(204,213,174,0.6)',
                 margin: '0 0 3px',
               }}
             >
@@ -103,12 +116,12 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
             </p>
             <p
               style={{
-                fontFamily: '"DM Sans", system-ui, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: 8,
                 fontWeight: 400,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: 'rgba(245,240,232,0.35)',
+                color: 'rgba(204,213,174,0.4)',
                 margin: '0 0 3px',
               }}
             >
@@ -116,10 +129,10 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
             </p>
             <p
               style={{
-                fontFamily: '"DM Sans", system-ui, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: 8,
                 fontWeight: 400,
-                color: 'rgba(245,240,232,0.3)',
+                color: 'rgba(204,213,174,0.3)',
                 margin: 0,
                 letterSpacing: '0.04em',
               }}
@@ -129,18 +142,18 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
           </div>
         </div>
 
-        {/* Lime accent line */}
-        <div style={{ width: 28, height: 2, background: '#E8F23A', marginBottom: 18 }} />
+        {/* Accent line */}
+        <div style={{ width: 28, height: 2, background: 'rgba(204,213,174,0.4)', marginBottom: 18, borderRadius: 2 }} />
 
         {/* Round summary */}
         <p
           style={{
-            fontFamily: '"DM Sans", system-ui, sans-serif',
+            fontFamily: 'system-ui, sans-serif',
             fontSize: 8,
-            fontWeight: 500,
-            letterSpacing: '0.15em',
+            fontWeight: 600,
+            letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: 'rgba(245,240,232,0.4)',
+            color: 'rgba(204,213,174,0.45)',
             margin: '0 0 14px',
           }}
         >
@@ -161,17 +174,17 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
                   gap: 10,
                   paddingTop: 7,
                   paddingBottom: 7,
-                  borderBottom: '1px solid rgba(245,240,232,0.09)',
+                  borderBottom: '1px solid rgba(204,213,174,0.12)',
                 }}
               >
                 <span
                   style={{
                     width: 16,
                     flexShrink: 0,
-                    fontFamily: '"DM Sans", system-ui, sans-serif',
+                    fontFamily: 'system-ui, sans-serif',
                     fontSize: isFirst ? 12 : 10,
-                    fontWeight: 600,
-                    color: isFirst ? '#E8F23A' : 'rgba(245,240,232,0.35)',
+                    fontWeight: 700,
+                    color: isFirst ? 'rgba(204,213,174,0.95)' : 'rgba(204,213,174,0.35)',
                   }}
                 >
                   {entry.rank}
@@ -179,14 +192,14 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
                 <span
                   style={{
                     flex: 1,
-                    fontFamily: '"DM Sans", system-ui, sans-serif',
+                    fontFamily: 'system-ui, sans-serif',
                     fontSize: isFirst ? 14 : isTop3 ? 13 : 12,
                     fontWeight: isTop3 ? 600 : 400,
                     color: isFirst
-                      ? '#F5F0E8'
+                      ? '#ccd5ae'
                       : isTop3
-                      ? 'rgba(245,240,232,0.82)'
-                      : 'rgba(245,240,232,0.55)',
+                      ? 'rgba(204,213,174,0.8)'
+                      : 'rgba(204,213,174,0.5)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -197,10 +210,10 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
                 <span
                   style={{
                     flexShrink: 0,
-                    fontFamily: '"Playfair Display", Georgia, serif',
-                    fontSize: isFirst ? 14 : 12,
+                    fontFamily: 'system-ui, sans-serif',
+                    fontSize: isFirst ? 15 : 12,
                     fontWeight: 700,
-                    color: isFirst ? '#E8F23A' : 'rgba(245,240,232,0.55)',
+                    color: isFirst ? '#ccd5ae' : 'rgba(204,213,174,0.55)',
                   }}
                 >
                   {entry.totalPoints}
@@ -208,12 +221,12 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
                 <span
                   style={{
                     flexShrink: 0,
-                    fontFamily: '"DM Sans", system-ui, sans-serif',
+                    fontFamily: 'system-ui, sans-serif',
                     fontSize: 7,
-                    fontWeight: 500,
+                    fontWeight: 600,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
-                    color: isFirst ? 'rgba(232,242,58,0.6)' : 'rgba(245,240,232,0.25)',
+                    color: 'rgba(204,213,174,0.25)',
                     width: 16,
                   }}
                 >
@@ -232,29 +245,28 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
             alignItems: 'center',
             paddingTop: 14,
             marginTop: 4,
-            borderTop: '1px solid rgba(245,240,232,0.1)',
+            borderTop: '1px solid rgba(204,213,174,0.15)',
           }}
         >
           <p
             style={{
-              fontFamily: '"DM Sans", system-ui, sans-serif',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: 7,
-              fontWeight: 500,
-              letterSpacing: '0.22em',
+              fontWeight: 600,
+              letterSpacing: '0.28em',
               textTransform: 'uppercase',
-              color: 'rgba(245,240,232,0.35)',
+              color: 'rgba(204,213,174,0.35)',
               margin: 0,
             }}
           >
             courtmate.app
           </p>
-          {/* Logo mark */}
           <div
             style={{
-              width: 20,
-              height: 20,
+              width: 22,
+              height: 22,
               borderRadius: '50%',
-              background: '#E8F23A',
+              border: '1.5px solid rgba(204,213,174,0.35)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -262,11 +274,11 @@ function StoryCanvas({ canvasRef, leaderboard, sport, format, dateStr, bgPhoto, 
           >
             <span
               style={{
-                fontFamily: '"DM Sans", system-ui, sans-serif',
+                fontFamily: 'system-ui, sans-serif',
                 fontSize: 7,
                 fontWeight: 800,
-                color: '#2C4A35',
-                letterSpacing: '0.03em',
+                color: 'rgba(204,213,174,0.75)',
+                letterSpacing: '0.04em',
               }}
             >
               CM
@@ -288,7 +300,6 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
 
   const { sport, format, finalSnapshot } = session
   const completedRounds = finalSnapshot?.completedRounds ?? 0
-  const totalRounds = finalSnapshot?.totalRounds ?? 0
 
   const dateStr = finalSnapshot?.date
     ? new Date(finalSnapshot.date + 'T12:00:00').toLocaleDateString('en-GB', {
@@ -370,21 +381,27 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
-        background: 'rgba(26,26,24,0.7)',
+        background: 'rgba(1,71,46,0.6)',
       }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div
         style={{
-          background: '#F5F0E8',
+          background: '#fefae0',
           width: '100%',
           maxWidth: 560,
           margin: '0 auto',
           maxHeight: '92svh',
           display: 'flex',
           flexDirection: 'column',
+          borderRadius: '2.5rem 2.5rem 0 0',
         }}
       >
+        {/* Handle pill */}
+        <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 14 }}>
+          <div style={{ width: 36, height: 4, borderRadius: 100, background: 'rgba(1,71,46,0.15)' }} />
+        </div>
+
         {/* Sheet header */}
         <div
           style={{
@@ -392,31 +409,17 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '20px 24px',
-            borderBottom: '1px solid #D4CFC4',
+            padding: '16px 24px 20px',
+            borderBottom: '1px solid rgba(1,71,46,0.1)',
           }}
         >
           <div>
-            <p
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.7rem',
-                fontWeight: 500,
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
-                color: '#B85C38',
-                margin: '0 0 4px',
-              }}
-            >
+            <p className="small-caps" style={{ color: 'rgba(1,71,46,0.45)', marginBottom: 4 }}>
               Share results
             </p>
             <p
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.375rem',
-                fontWeight: 600,
-                margin: 0,
-              }}
+              className="font-display"
+              style={{ fontSize: '1.5rem', margin: 0, color: '#01472e' }}
             >
               Instagram Story
             </p>
@@ -425,13 +428,18 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
             type="button"
             onClick={onClose}
             style={{
-              color: 'rgba(26,26,24,0.35)',
-              fontSize: '1.5rem',
+              width: 36,
+              height: 36,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'rgba(1,71,46,0.4)',
+              fontSize: '1.25rem',
               lineHeight: 1,
-              background: 'none',
+              background: 'rgba(1,71,46,0.06)',
               border: 'none',
+              borderRadius: '50%',
               cursor: 'pointer',
-              padding: '4px 8px',
             }}
             aria-label="Close"
           >
@@ -449,24 +457,14 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '18px 24px',
-              borderBottom: '1px solid #D4CFC4',
+              borderBottom: '1px solid rgba(1,71,46,0.1)',
             }}
           >
             <div>
-              <p style={{ fontSize: '0.875rem', fontWeight: 600, margin: '0 0 3px' }}>
+              <p style={{ fontSize: '0.875rem', fontWeight: 600, margin: '0 0 3px', color: '#01472e' }}>
                 Background photo
               </p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.7rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(26,26,24,0.4)',
-                  margin: 0,
-                }}
-              >
+              <p className="small-caps" style={{ color: 'rgba(1,71,46,0.4)', margin: 0 }}>
                 Optional group photo
               </p>
             </div>
@@ -476,16 +474,17 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
                   type="button"
                   onClick={() => setBgPhoto(null)}
                   style={{
-                    fontFamily: 'var(--font-sans)',
+                    fontFamily: '"Inter", system-ui, sans-serif',
                     fontSize: '0.7rem',
-                    fontWeight: 500,
-                    letterSpacing: '0.12em',
+                    fontWeight: 700,
+                    letterSpacing: '0.2em',
                     textTransform: 'uppercase',
-                    color: '#B85C38',
-                    border: '1px solid #B85C38',
-                    padding: '6px 12px',
+                    color: '#b91c1c',
+                    border: '1.5px solid #b91c1c',
+                    padding: '7px 14px',
                     background: 'none',
                     cursor: 'pointer',
+                    borderRadius: '100px',
                   }}
                 >
                   Remove
@@ -495,16 +494,17 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 style={{
-                  fontFamily: 'var(--font-sans)',
+                  fontFamily: '"Inter", system-ui, sans-serif',
                   fontSize: '0.7rem',
-                  fontWeight: 500,
-                  letterSpacing: '0.12em',
+                  fontWeight: 700,
+                  letterSpacing: '0.2em',
                   textTransform: 'uppercase',
-                  color: '#2C4A35',
-                  border: '1px solid #2C4A35',
-                  padding: '6px 12px',
+                  color: '#01472e',
+                  border: '1.5px solid rgba(1,71,46,0.3)',
+                  padding: '7px 14px',
                   background: 'none',
                   cursor: 'pointer',
+                  borderRadius: '100px',
                 }}
               >
                 {bgPhoto ? 'Change' : 'Add photo'}
@@ -531,7 +531,10 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
               style={{
                 transformOrigin: 'top center',
                 transform: 'scale(0.75)',
-                marginBottom: -160, // 640 * (1 - 0.75) = 160
+                marginBottom: -160,
+                borderRadius: '1.25rem',
+                overflow: 'hidden',
+                boxShadow: '0 16px 48px rgba(1,71,46,0.25)',
               }}
             >
               <StoryCanvas
@@ -541,14 +544,13 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
                 format={format}
                 dateStr={dateStr}
                 bgPhoto={bgPhoto}
-                totalRounds={totalRounds}
                 completedRounds={completedRounds}
               />
             </div>
           </div>
 
           {/* Actions */}
-          <div style={{ padding: '24px 24px 36px' }}>
+          <div style={{ padding: '24px 24px 40px' }}>
             <button
               type="button"
               onClick={handleSave}
@@ -556,15 +558,18 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
               style={{
                 width: '100%',
                 padding: '15px 0',
-                background: saving ? 'rgba(44,74,53,0.4)' : '#2C4A35',
-                color: '#F5F0E8',
+                background: saving ? 'rgba(1,71,46,0.35)' : '#01472e',
+                color: '#ccd5ae',
                 border: 'none',
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.8125rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
+                borderRadius: '100px',
+                fontFamily: '"Inter", system-ui, sans-serif',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                letterSpacing: '0.25em',
                 textTransform: 'uppercase',
                 cursor: saving ? 'not-allowed' : 'pointer',
+                boxShadow: saving ? 'none' : '0 8px 28px rgba(1,71,46,0.25)',
+                transition: 'background 0.2s, box-shadow 0.2s',
               }}
             >
               {saving ? 'Generating…' : canShare ? 'Share image' : 'Save image'}
@@ -573,7 +578,7 @@ export default function StoryGenerator({ session, leaderboard, onClose }) {
               style={{
                 textAlign: 'center',
                 fontSize: '0.75rem',
-                color: 'rgba(26,26,24,0.4)',
+                color: 'rgba(1,71,46,0.4)',
                 marginTop: 12,
               }}
             >

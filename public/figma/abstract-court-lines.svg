@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="280" viewBox="0 0 390 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AbstractCourtLines" opacity="0.15">
+<rect id="CourtBoundary" x="20.75" y="20.75" width="348.5" height="238.5" stroke="#CCD5AE" stroke-width="1.5"/>
+<line id="CenterLine" x1="195.5" y1="20" x2="195.5" y2="260" stroke="#CCD5AE"/>
+<line id="ServiceLine" x1="20" y1="139.5" x2="370" y2="139.5" stroke="#CCD5AE"/>
+<circle id="CenterMark" cx="195" cy="140" r="5.25" stroke="#CCD5AE" stroke-width="1.5"/>
+</g>
+</svg>

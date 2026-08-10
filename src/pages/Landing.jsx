@@ -1,159 +1,71 @@
 import { useNavigate } from 'react-router-dom'
+import './Landing.css'
 
-const formats = [
-  {
-    sport: 'Padel',
-    modes: ['Mexicano', 'Americano', 'Team Tournament'],
-    desc: 'Rotating partners. Individual glory.',
-  },
-  {
-    sport: 'Pickleball',
-    modes: ['King of the Court', 'Round Robin'],
-    desc: 'Rise through the ranks. No excuses.',
-  },
-  {
-    sport: 'Tennis',
-    modes: ['Doubles Round Robin'],
-    desc: 'Every pairing. Full standings.',
-  },
+const sports = [
+  ['PADEL', 'Full wall rules & doubles rotation', '/figma/circle-dot.svg'],
+  ['PICKLEBALL', 'Kitchen boundary & tournament modes', '/figma/circle.svg'],
+  ['TENNIS', 'Singles or doubles match metrics', '/figma/activity.svg'],
 ]
 
 const steps = [
-  { n: '01', label: 'Create a session', sub: 'Pick your sport, format & scoring.' },
-  { n: '02', label: 'Share the link', sub: 'No downloads. No accounts required.' },
-  { n: '03', label: 'Play & track live', sub: 'Scores update in real time for everyone.' },
-  { n: '04', label: 'Share the results', sub: 'Export a story-ready leaderboard image.' },
+  ['1', 'SELECT SPORT & PLAYERS', 'Quickly populate your match with doubles or singles configurations using club directory sync.'],
+  ['2', 'REALTIME MATCH KEEPER', 'Tap to score each rally on your phone screen or sync directly with your smartwatch overlay.'],
+  ['3', 'REVIEW PERFORMANCE', 'Publish results to your club, analyze unforced error trends, and prepare for the next competitive iteration.'],
 ]
+
+const Divider = () => <img className="court-divider" src="/figma/section-divider.svg" alt="" />
 
 export default function Landing() {
   const navigate = useNavigate()
+  const startSession = () => navigate('/create')
 
   return (
-    <div className="min-h-svh bg-[#F5F0E8] text-[#1A1A18]">
+    <main className="court-landing">
+      <header className="court-header">
+        <div className="court-brand">COURTMATE <span>V2.0</span></div>
+        <button type="button" className="court-menu" onClick={() => document.querySelector('#sports')?.scrollIntoView({ behavior: 'smooth' })}>MENU</button>
+      </header>
+      <Divider />
 
-      {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-5 max-w-5xl mx-auto">
-        <span className="font-display text-xl font-semibold tracking-tight">CourtMate</span>
-        <button
-          type="button"
-          onClick={() => navigate('/create')}
-          className="small-caps text-[#2C4A35] border border-[#2C4A35] px-4 py-2 hover:bg-[#2C4A35] hover:text-[#F5F0E8] transition-colors duration-200"
-        >
-          Start a session
-        </button>
-      </nav>
-
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#2C4A35] text-[#F5F0E8] px-6 py-28 md:py-44">
-
-        {/* Court line graphic */}
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full"
-          preserveAspectRatio="xMidYMid slice"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect width="100%" height="100%" fill="none" />
-          {/* Outer court boundary */}
-          <rect x="8%" y="8%" width="84%" height="84%" fill="none" stroke="white" strokeWidth="1" opacity="0.16" />
-          {/* Service boxes — vertical centre line */}
-          <line x1="50%" y1="8%" x2="50%" y2="92%" stroke="white" strokeWidth="1" opacity="0.13" />
-          {/* Service line top */}
-          <line x1="8%" y1="35%" x2="92%" y2="35%" stroke="white" strokeWidth="1" opacity="0.11" />
-          {/* Service line bottom */}
-          <line x1="8%" y1="65%" x2="92%" y2="65%" stroke="white" strokeWidth="1" opacity="0.11" />
-          {/* Net / centre line */}
-          <line x1="8%" y1="50%" x2="92%" y2="50%" stroke="white" strokeWidth="1.5" opacity="0.18" />
-        </svg>
-
-        {/* Noise grain overlay */}
-        <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-          <filter id="hero-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#hero-noise)" opacity="0.08" />
-        </svg>
-
-        <div className="relative max-w-3xl mx-auto text-center">
-          <p
-            className="text-[#E8F23A] font-sans font-medium mb-6 uppercase"
-            style={{ fontSize: '0.65rem', letterSpacing: '0.28em' }}
-          >
-            The court organiser
-          </p>
-          <h1 className="font-display text-5xl md:text-7xl font-semibold leading-[1.05] tracking-tight mb-6">
-            Run your session.<br />
-            <em className="font-normal">Not the spreadsheet.</em>
-          </h1>
-          <p className="text-base md:text-lg text-[#EDE8DC]/80 max-w-lg mx-auto mb-10 leading-relaxed" style={{ letterSpacing: '0.02em' }}>
-            Create a session, share a link, track scores and standings live. For padel, pickleball and tennis.
-          </p>
-          <button
-            onClick={() => navigate('/create')}
-            className="inline-block border-2 border-white bg-transparent text-white font-sans font-semibold px-8 py-4 text-sm tracking-wide uppercase hover:bg-white hover:text-[#2C4A35] transition-colors duration-200"
-          >
-            Create a free session
-          </button>
+      <section className="court-hero">
+        <img className="court-hero-art" src="/figma/hero-bg.png" alt="Padel court at sunset" />
+        <div className="court-hero-overlay" />
+        <div className="court-hero-content">
+          <img className="court-rule" src="/figma/top-rule.svg" alt="" />
+          <div className="court-title-group"><p className="court-kicker">The</p><h1>Courtmate</h1></div>
+          <img className="court-rule" src="/figma/mid-rule.svg" alt="" />
+          <div className="court-tagline-group"><p className="court-tagline">Score. Track. Compete.</p><p className="court-subtagline">The new standard for court play.</p></div>
+          <button type="button" className="court-primary" onClick={startSession}>START FIRST SESSION</button>
         </div>
       </section>
 
-      {/* Formats */}
-      <section className="px-6 py-28 md:py-40 max-w-5xl mx-auto">
-        <p className="small-caps text-[#B85C38] mb-3">Supported formats</p>
-        <h2 className="font-display text-3xl md:text-4xl font-semibold mb-12">
-          Every game. Every rotation.
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {formats.map((f) => (
-            <div key={f.sport} className="bg-[#EDE8DC] p-6">
-              <p className="small-caps text-[#2C4A35] mb-2">{f.sport}</p>
-              <h3 className="font-display text-xl font-semibold mb-2">{f.modes.join(' · ')}</h3>
-              <p className="text-sm text-[#1A1A18]/60 leading-relaxed">{f.desc}</p>
-            </div>
-          ))}
+      <section className="court-section court-highlights">
+        <div className="court-section-heading"><p>PLATFORM HIGHLIGHTS</p><h2>BUILT FOR PERFORMANCE.</h2></div>
+        <div className="court-feature-grid">
+          <article className="court-feature-card"><div><strong>01</strong><img src="/figma/bolt.svg" alt="" /></div><h3>ROTATION &amp; SERVE TRACKER</h3><p>Never argue about court positioning again. Fluid rotation assistants handle server swaps instantly on court.</p></article>
+          <article className="court-feature-card"><div><strong>02</strong><img src="/figma/trending-up.svg" alt="" /></div><h3>SOPHISTICATED METRICS</h3><p>Track win ratios, unforced errors, and personal Elo ratings per sport. Designed for clean, analytical digestion.</p></article>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="bg-[#EDE8DC] px-6 py-28 md:py-40">
-        <div className="max-w-5xl mx-auto">
-          <p className="small-caps text-[#B85C38] mb-3">How it works</p>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-12">
-            Up and running in two minutes.
-          </h2>
-          <div className="grid md:grid-cols-4 gap-8">
-            {steps.map((s) => (
-              <div key={s.n}>
-                <p className="font-display text-4xl font-semibold text-[#2C4A35]/20 mb-3">{s.n}</p>
-                <h4 className="font-display text-lg font-semibold mb-1">{s.label}</h4>
-                <p className="text-sm text-[#1A1A18]/60 leading-relaxed">{s.sub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <Divider />
+      <section id="sports" className="court-section court-sports">
+        <div className="court-section-heading"><p>THREE COURTMATE DISCIPLINES</p><h2>EVERY RACKET SPORT.</h2></div>
+        <div className="court-sport-list">{sports.map(([name, description, icon]) => <button type="button" key={name} className="court-sport" onClick={startSession}><span><strong>{name}</strong><small>{description}</small></span><img src={icon} alt="" /></button>)}</div>
       </section>
 
-      {/* CTA strip */}
-      <section className="px-6 py-32 md:py-48 text-center max-w-2xl mx-auto">
-        <h2 className="font-display text-3xl md:text-4xl font-semibold mb-4">
-          Your next session starts here.
-        </h2>
-        <p className="text-sm text-[#1A1A18]/60 mb-8">No account. No app. Just a link.</p>
-        <button
-          type="button"
-          onClick={() => navigate('/create')}
-          className="bg-[#2C4A35] text-[#F5F0E8] font-sans font-semibold px-8 py-4 text-sm tracking-wide uppercase hover:opacity-90 transition-opacity"
-        >
-          Create a session
-        </button>
+      <section className="court-section court-how">
+        <div className="court-section-heading"><p>THE PROCESS</p><h2>HOW TO PLAY.</h2></div>
+        <div className="court-step-list">{steps.map(([number, title, description]) => <article className="court-step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#1A1A18]/10 px-6 py-6 text-center">
-        <p className="small-caps text-[#1A1A18]/40">CourtMate — Play More, Organise Less</p>
-      </footer>
+      <Divider />
+      <section className="court-final">
+        <img className="court-final-lines" src="/figma/abstract-court-lines.svg" alt="" />
+        <div className="court-final-content"><p>JOIN THE LOCAL RANKINGS</p><h2>READY TO<br />ROTATE?</h2></div>
+        <button type="button" className="court-primary" onClick={startSession}>START A SESSION</button>
+      </section>
 
-    </div>
+      <footer className="court-footer"><div><strong>COURTMATE</strong><span>© 2026 COURTMATE INC.</span></div><nav><span>PRIVACY</span><span>TERMS</span><span>CONTACT</span></nav></footer>
+    </main>
   )
 }

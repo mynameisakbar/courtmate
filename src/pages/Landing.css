@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap');
+
+.court-landing { min-height: 100svh; overflow: hidden; background: #01472e; color: #ccd5ae; }
+.court-header { height: 70px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+.court-brand { display: flex; align-items: center; gap: 8px; font: 20px Anton, sans-serif; letter-spacing: -.5px; }
+.court-brand span { padding: 2px 6px; border: .5px solid #ccd5ae; border-radius: 100px; background: rgba(255,255,255,.08); font: 600 9px Inter, sans-serif; letter-spacing: 0; }
+.court-menu { padding: 8px 16px; border: 1px solid #ccd5ae; border-radius: 100px; background: transparent; color: #ccd5ae; font: 700 11px Inter, sans-serif; letter-spacing: 1px; cursor: pointer; }
+.court-divider { display: block; width: 100%; height: 1px; object-fit: fill; }
+.court-hero { position: relative; height: 560px; overflow: hidden; display: flex; align-items: stretch; }
+.court-hero-art, .court-hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.court-hero-art { z-index: 0; object-fit: cover; object-position: center; }
+.court-hero-overlay { z-index: 1; background: rgba(1, 32, 15, .42); }
+.court-hero-content { position: relative; z-index: 2; width: 100%; padding: 80px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; }
+.court-rule { width: 36px; height: 1px; display: block; }
+.court-title-group { width: 100%; padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.court-kicker { margin: 0; font: italic 38px 'DM Serif Text', serif; line-height: normal; opacity: .9; }
+.court-hero h1 { margin: 0; color: white; font: 54px/58px 'DM Serif Text', serif; letter-spacing: -.5px; }
+.court-tagline-group { width: 100%; padding: 18px 0 32px; display: flex; flex-direction: column; align-items: center; gap: 4px; letter-spacing: .3px; }
+.court-tagline { margin: 0; font: italic 15px 'DM Serif Text', serif; opacity: .85; }
+.court-subtagline { margin: 0; font: 13px/20px Inter, sans-serif; opacity: .65; }
+.court-primary { padding: 17px 36px; border: 0; border-radius: 100px; background: #e9edc9; color: #01472e; box-shadow: 0 4px 8px rgba(0,0,0,.18); font: 700 12px Inter, sans-serif; letter-spacing: 1.8px; cursor: pointer; }
+.court-section { padding: 64px 24px; }
+.court-section-heading { display: flex; flex-direction: column; gap: 8px; }
+.court-section-heading p, .court-final-content > p { width: 100%; margin: 0; font: 700 11px/13.2px Inter, sans-serif; letter-spacing: 2.75px; }
+.court-section-heading h2 { margin: 0; font: 28px Anton, sans-serif; line-height: normal; letter-spacing: 0; }
+.court-highlights, .court-how { background: #01472e; }
+.court-feature-grid { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.court-feature-card { padding: 24px; border: 1px solid #ccd5ae; border-radius: 20px; background: rgba(255,255,255,.02); }
+.court-feature-card > div { display: flex; align-items: center; justify-content: space-between; }
+.court-feature-card strong { font: 20px Anton, sans-serif; }
+.court-feature-card img { width: 18px; height: 18px; }
+.court-feature-card h3, .court-step h3 { margin: 16px 0 8px; font: 18px Anton, sans-serif; line-height: normal; letter-spacing: 0; }
+.court-feature-card p, .court-step p { margin: 0; font: 13px/19.5px Inter, sans-serif; opacity: .7; }
+.court-sports { background: #e9edc9; color: #01472e; }
+.court-sport-list { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.court-sport { width: 100%; padding: 20px; display: flex; align-items: center; justify-content: space-between; text-align: left; border: 1px solid #01472e; border-radius: 16px; background: transparent; color: #01472e; cursor: pointer; }
+.court-sport span { display: flex; flex-direction: column; gap: 4px; }
+.court-sport strong { font: 18px Anton, sans-serif; line-height: normal; }
+.court-sport small { font: 12px Inter, sans-serif; line-height: normal; opacity: .6; }
+.court-sport img { width: 20px; height: 20px; }
+.court-step-list { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+.court-step { display: flex; align-items: flex-start; gap: 16px; }
+.court-step > span { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border: 1px solid #ccd5ae; border-radius: 100px; font: 14px Anton, sans-serif; }
+.court-step h3 { margin: 0 0 4px; font-size: 16px; }
+.court-final { position: relative; min-height: 345px; padding: 80px 24px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.court-final-lines { position: absolute; top: 50%; left: 50%; width: min(390px, calc(100% - 16px)); height: auto; aspect-ratio: 390 / 280; transform: translate(-50%, -50%); opacity: .82; pointer-events: none; object-fit: contain; }
+.court-final-content { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.court-final h2 { margin: 0; font: 40px/44px Anton, sans-serif; letter-spacing: 0; }
+.court-final .court-primary { position: relative; width: 280px; padding: 16px 24px; }
+.court-footer { padding: 40px 24px; border-top: 1px solid #ccd5ae; font: 10px Inter, sans-serif; white-space: nowrap; }
+.court-footer > div { display: flex; align-items: center; justify-content: space-between; }
+.court-footer strong { font: 16px Anton, sans-serif; }
+.court-footer div span { opacity: .5; }
+.court-footer nav { margin-top: 20px; display: flex; gap: 16px; font-weight: 600; opacity: .6; }
+@media (min-width: 760px) { .court-header { padding-left: 8vw; padding-right: 8vw; } .court-hero { height: 680px; } .court-hero h1 { font-size: 86px; line-height: 90px; } .court-section { padding-left: 8vw; padding-right: 8vw; } .court-feature-grid { flex-direction: row; } .court-feature-card { flex: 1; } .court-sport-list, .court-step-list { display: grid; grid-template-columns: repeat(3, 1fr); } .court-final h2 { font-size: 66px; line-height: 70px; } .court-footer { padding-left: 8vw; padding-right: 8vw; } }

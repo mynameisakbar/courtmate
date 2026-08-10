@@ -1,16 +1,26 @@
-# React + Vite
+# Courtmate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mobile-first React app for organizing casual padel, pickleball, and tennis sessions. An organizer creates a session, enters scores, views standings, and can export a story-ready results image.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Other commands: `npm run lint`, `npm run build`, and `npm run preview`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How it works
 
-## Expanding the ESLint configuration
+- `src/main.jsx` boots React and loads global styles.
+- `src/App.jsx` defines the landing (`/`), creation (`/create`), and session dashboard (`/session/:id`) routes.
+- `src/pages/CreateSession.jsx` runs the four-step setup and saves a session.
+- `src/pages/SessionDashboard.jsx` creates the schedule on first visit, renders standings, and handles closure, sharing, and score refreshes.
+- `src/utils/rotationAlgorithms.js` builds schedules for each supported format; `leaderboard.js` derives rankings; `scoring.js` validates and persists score submissions.
+- `src/utils/storage.js` is the persistence boundary. Sessions and organizer ownership are stored in the browser's `localStorage`.
+- `src/components/ScoreEntrySheet.jsx` is the score-entry UI; `StoryGenerator.jsx` renders an exportable image with `html2canvas`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Important limitation
+
+This version has no backend or real-time synchronization. A session link identifies the same local-storage key, but its data is only available in the browser profile where it was created. Sharing it with another device will show “Session not found.”
